@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  Vercel redirects here after the person approves (or denies) the OAuth
+  request, with ?code=...&state=... (or ?error=...&error_description=...)
+  in the URL. flutter_web_auth_2 is waiting for a redirect to the
+  coderit:// custom scheme, not an https:// page, so this page's only job
+  is to immediately bounce the browser from this https URL over to
+  coderit://vercel-callback with the same query string attached.
+
+  Mirrors the same shape as the existing GitHub OAuth proxy's
+  mobile-callback.html (coderitgithub.vercel.app/mobile-callback.html).
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Connecting to Vercel…</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: -apple-system, system-ui, sans-serif;
+      background: #fafafa;
+      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 24px;
+    }
+    p { color: #666; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div>
+    <p>Connecting to Vercel…</p>
+    <p id="fallback" style="display:none;">
+      If nothing happens,
+      <a id="manual-link" href="#">tap here to continue</a>.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      var search = window.location.search; // includes leading "?"
+      var target = 'coderit://vercel-callback' + search;
+
+      document.getElementById('manual-link').href = target;
+
+      // Immediate redirect into the app via its custom URL scheme.
+      window.location.replace(target);
+
+      // If the OS doesn't hand off to the app for some reason (e.g. this
+      // page opened in a plain desktop browser during testing), show a
+      // manual fallback link after a short delay instead of leaving the
+      // person on a blank screen.
+      setTimeout(function () {
+        document.getElementById('fallback').style.display = 'block';
+      }, 1500);
+    })();
+  </script>
+</body>
+</html>
