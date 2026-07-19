@@ -1,0 +1,9 @@
+{
+  "name": "coderitvercel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OAuth code-exchange proxy for CoderIt's Vercel deploy integration. Keeps the Vercel App's Client Secret server-side; the Flutter app only ever receives an access token from this proxy.",
+  "engines": {
+    "node": ">=18"
+  }
+}
