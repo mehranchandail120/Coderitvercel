@@ -7,16 +7,23 @@
 // OAuth proxy (coderitgithub.vercel.app/api/github-oauth).
 //
 // Required environment variables on this Vercel project:
-//   VERCEL_OAUTH_CLIENT_ID     — the Client ID from the Vercel App (Apps
-//                                 tab in Team Settings), same value baked
-//                                 into vercel_service.dart in the Flutter app
-//   VERCEL_OAUTH_CLIENT_SECRET — the Client Secret generated in that same
-//                                 App's Authentication tab — SECRET, only
-//                                 ever set here, never in client code
-//   VERCEL_OAUTH_REDIRECT_URI  — must exactly match one of the
-//                                 Authorization Callback URLs configured
-//                                 on the Vercel App, e.g.
-//                                 https://coderitvercel.vercel.app/mobile-callback.html
+//   CODERIT_VERCEL_OAUTH_CLIENT_ID     — the Client ID from the Vercel App
+//                                         (Apps tab in Team Settings), same
+//                                         value baked into vercel_service.dart
+//                                         in the Flutter app
+//   CODERIT_VERCEL_OAUTH_CLIENT_SECRET — the Client Secret generated in that
+//                                         same App's Authentication tab —
+//                                         SECRET, only ever set here, never
+//                                         in client code
+//   CODERIT_VERCEL_OAUTH_REDIRECT_URI  — must exactly match one of the
+//                                         Authorization Callback URLs
+//                                         configured on the Vercel App, e.g.
+//                                         https://coderitvercel.vercel.app/mobile-callback.html
+//
+// Note: these use a CODERIT_ prefix rather than a bare VERCEL_ prefix —
+// Vercel's own dashboard treats any env var name starting with "VERCEL_"
+// as one of its reserved/system-populated variables, which greys out the
+// Value field in the New Project import wizard and blocks manual entry.
 
 const TOKEN_ENDPOINT = 'https://api.vercel.com/v2/oauth/access_token';
 
@@ -43,14 +50,14 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const clientId = process.env.VERCEL_OAUTH_CLIENT_ID;
-  const clientSecret = process.env.VERCEL_OAUTH_CLIENT_SECRET;
-  const redirectUri = process.env.VERCEL_OAUTH_REDIRECT_URI;
+  const clientId = process.env.CODERIT_VERCEL_OAUTH_CLIENT_ID;
+  const clientSecret = process.env.CODERIT_VERCEL_OAUTH_CLIENT_SECRET;
+  const redirectUri = process.env.CODERIT_VERCEL_OAUTH_REDIRECT_URI;
 
   if (!clientId || !clientSecret || !redirectUri) {
     res.status(500).json({
       message:
-        'Server is missing VERCEL_OAUTH_CLIENT_ID / VERCEL_OAUTH_CLIENT_SECRET / VERCEL_OAUTH_REDIRECT_URI env vars.',
+        'Server is missing CODERIT_VERCEL_OAUTH_CLIENT_ID / CODERIT_VERCEL_OAUTH_CLIENT_SECRET / CODERIT_VERCEL_OAUTH_REDIRECT_URI env vars.',
     });
     return;
   }
